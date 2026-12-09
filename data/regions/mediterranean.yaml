@@ -1,8 +1,9 @@
 # Mediterranean poster: genus entries.
 #
-# STATUS: DRAFT. Genus selection is the author's first draft; no evidence has
-# been entered or reviewed yet. Do not print from this file until every entry
-# has `review.status: approved`.
+# STATUS: DRAFT. Genus selection is the author's first draft. Evidence was
+# entered from abstracts of DOI-verified papers (commit 6) and still needs the
+# author's review. Do not print from this file until every entry has
+# `review.status: approved`.
 #
 # Field guide
 #   genus               accepted genus name (WoRMS)
@@ -37,10 +38,18 @@ genera:
     image: null
     species_notes:
       - species: Alexandrium pseudogonyaulax
-        note: "Does not produce PSP toxins (from project brief; reference to be added)."
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+        note: "Does not produce PSP toxins; a strain from Bizerte Lagoon (Tunisia) produced goniodomin A."
+        refs: [zmerlitriki2016first]
+      - species: Alexandrium minutum
+        note: "The neotype strain from the type locality (Alexandria, Egypt) was non-toxic; Mediterranean strains elsewhere produce PSTs."
+        refs: [huang2026redescription, perini2014sxta]
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Alexandrium], locality: "Mediterranean Sea (review)"}
+      - {ref: luglie2017paralytic, kind: paper, taxa: [Alexandrium minutum, Alexandrium pacificum], locality: "Sardinia and Sicily, Italy"}
+    toxin_evidence:
+      - {ref: luglie2017paralytic, kind: paper, taxa: [Alexandrium minutum, Alexandrium pacificum], locality: "Sardinia and Sicily, Italy", note: "Cultured strains, PSTs by HPLC"}
+      - {ref: perini2014sxta, kind: paper, taxa: [Alexandrium minutum], locality: "Mediterranean strains", note: "Cultured strains, GTX1/GTX4"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: gymnodinium
@@ -52,9 +61,12 @@ genera:
     routes: [shellfish]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: rijalleblad2024two, kind: paper, taxa: [Gymnodinium catenatum], locality: "Mediterranean coast of Morocco", note: "Two decades of monitoring data"}
+    toxin_evidence:
+      - {ref: aboualaalaa2024effect, kind: paper, taxa: [Gymnodinium catenatum], locality: "Mediterranean coast of Morocco", note: "Cultured strain: C1-4, B1, B2, dcGTX2/3"}
+      - {ref: taleb2001study, kind: paper, taxa: [], locality: "Mediterranean coast of Morocco", note: "PSP toxins in shellfish (field); abstract does not name the causative species"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: dinophysis
@@ -65,10 +77,19 @@ genera:
     toxin_group: dsp
     routes: [shellfish]
     image: null
-    species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    species_notes:
+      - species: Dinophysis caudata
+        note: "French Atlantic and Mediterranean strains contained only pectenotoxin-2 (no okadaic acid or DTXs)."
+        refs: [sechet2021characterization]
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Dinophysis], locality: "Mediterranean Sea (review)"}
+      - {ref: sechet2021characterization, kind: paper, taxa: [Dinophysis acuminata, Dinophysis sacculus, Dinophysis caudata], locality: "French Mediterranean coast (6 sites)"}
+    toxin_evidence:
+      - {ref: sechet2021characterization, kind: paper, taxa: [Dinophysis sacculus, Dinophysis caudata], locality: "French Mediterranean coast", note: "Cultured strains, LC-MS/MS; D. sacculus OA + PTX2, D. caudata PTX2 only"}
+      - {ref: gaillard2021effect, kind: paper, taxa: [Dinophysis sacculus], locality: "French Mediterranean coast", note: "Cultured D. cf. sacculus strains, OA and PTXs"}
+      - {ref: campas2021cyclodextrin, kind: paper, taxa: [Dinophysis sacculus], locality: "NW Mediterranean", note: "Field bloom, lipophilic toxins"}
+      - {ref: nincevicgladan2011lipophilic, kind: paper, taxa: [Dinophysis], locality: "NE Adriatic, Croatia", note: "DSP episodes in mussels (field)"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: prorocentrum
@@ -80,9 +101,13 @@ genera:
     routes: [shellfish]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: bengharbia2016toxicity, kind: paper, taxa: [Prorocentrum lima], locality: "Bizerte Bay, Tunisia"}
+      - {ref: ibghi2024molecular, kind: paper, taxa: [Prorocentrum lima], locality: "Strait of Gibraltar, Morocco"}
+    toxin_evidence:
+      - {ref: bengharbia2016toxicity, kind: paper, taxa: [Prorocentrum lima], locality: "Bizerte Bay, Tunisia", note: "Cultured strain, OA and DTX1"}
+      - {ref: ibghi2024molecular, kind: paper, taxa: [Prorocentrum lima], locality: "Strait of Gibraltar (SW Mediterranean)", note: "Cultured strain, OA and DTX1"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: pseudo-nitzschia
@@ -94,10 +119,17 @@ genera:
     toxin_group: asp
     routes: [shellfish, fish]
     image: null
-    species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    species_notes:
+      - species: Pseudo-nitzschia multiseries
+        note: "TODO(author): almost no Mediterranean evidence found for this species; consider P. multistriata instead."
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Pseudo-nitzschia], locality: "Mediterranean Sea (review)"}
+      - {ref: turkdermastia2022toxicity, kind: paper, taxa: [Pseudo-nitzschia calliantha, Pseudo-nitzschia multistriata], locality: "Northern Adriatic"}
+    toxin_evidence:
+      - {ref: turkdermastia2022toxicity, kind: paper, taxa: [Pseudo-nitzschia calliantha, Pseudo-nitzschia multistriata], locality: "Northern Adriatic", note: "Cultured strains produced DA"}
+      - {ref: tomasevic2025growth, kind: paper, taxa: [Pseudo-nitzschia], locality: "Central Adriatic", note: "54 cultured strains"}
+      - {ref: amato2010intracellular, kind: paper, taxa: [Pseudo-nitzschia multistriata], locality: "Gulf of Naples, Tyrrhenian Sea", note: "Cultured strains, intracellular DA"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: ostreopsis
@@ -109,9 +141,15 @@ genera:
     routes: [sea_spray, skin_contact]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Mediterranean Sea (review)"}
+      - {ref: bengharbia2016toxicity, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Bizerte Bay, Tunisia"}
+    toxin_evidence:
+      - {ref: ciminiello2008putative, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Ligurian coast, Italy (2006 outbreak)", note: "Putative palytoxin and ovatoxin-a"}
+      - {ref: ciminiello2012unique, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Portonovo, Adriatic, Italy", note: "Cultured strain, ovatoxin-f"}
+      - {ref: honsell2011harmful, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Gulf of Trieste", note: "Ovatoxins in field samples"}
+      - {ref: bengharbia2016toxicity, kind: paper, taxa: [Ostreopsis cf. ovata], locality: "Bizerte Bay, Tunisia", note: "Cultured strain, ovatoxin-a and -b"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: vulcanodinium
@@ -123,9 +161,14 @@ genera:
     routes: [shellfish]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Vulcanodinium rugosum], locality: "Mediterranean Sea (review)"}
+      - {ref: cangini2024first, kind: paper, taxa: [Vulcanodinium rugosum], locality: "Adriatic, Italy", note: "First Italian record"}
+    toxin_evidence:
+      - {ref: hess2013pinnatoxin, kind: paper, taxa: [Vulcanodinium rugosum], locality: "Ingril Lagoon, France", note: "PnTX-G in mussels and clams"}
+      - {ref: abadie2015effect, kind: paper, taxa: [Vulcanodinium rugosum], locality: "Ingril Lagoon, France", note: "Cultured strain, PnTX-G"}
+      - {ref: cangini2024first, kind: paper, taxa: [Vulcanodinium rugosum], locality: "Adriatic, Italy", note: "PnTX-G in clams"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: protoceratium
@@ -138,9 +181,13 @@ genera:
     routes: [shellfish]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: ciminiello2003complex, kind: paper, taxa: [Protoceratium reticulatum], locality: "NW Adriatic, Italy"}
+    toxin_evidence:
+      - {ref: ciminiello2003complex, kind: paper, taxa: [Protoceratium reticulatum], locality: "NW Adriatic, Italy", note: "Yessotoxin profile by LC-MS"}
+      - {ref: pistocchi2012toxin, kind: paper, taxa: [Protoceratium reticulatum], locality: "NW Adriatic, Italy", note: "15 years of cultured strains incl. YTX producers; check species list in full text"}
+      - {ref: huang2025gonyaulax, kind: paper, taxa: [Gonyaulax montresoriae], locality: "Adriatic", note: "New species, produces mainly YTX"}
+    med_toxin_evidence: confirmed
     review: {status: draft}
 
   - id: gambierdiscus
@@ -154,7 +201,12 @@ genera:
     routes: [fish]
     image: null
     species_notes: []
-    presence_evidence: []
-    toxin_evidence: []
-    med_toxin_evidence: unreviewed
+    presence_evidence:
+      - {ref: zingone2021toxic, kind: paper, taxa: [Gambierdiscus, Fukuyoa], locality: "Mediterranean Sea (review, new records)"}
+      - {ref: tudo2020gambierdiscus, kind: paper, taxa: [Gambierdiscus australes, Fukuyoa paulensis], locality: "Balearic Islands, Spain"}
+    toxin_evidence:
+      - {ref: tudo2020gambierdiscus, kind: paper, taxa: [Gambierdiscus australes, Fukuyoa paulensis], locality: "Balearic Islands, Spain", note: "Low CTX-like activity, cell assay only"}
+      - {ref: estevez2020use, kind: paper, taxa: [Gambierdiscus, Fukuyoa], locality: "Balearic Islands and Crete", note: "LC-MS: MTX-3 and gambierone; no ciguatoxin reported"}
+      - {ref: lazamartinez2016characterization, kind: paper, taxa: [Fukuyoa paulensis], locality: "Formentera, Balearic Islands", note: "Reports 54-deoxyCTX1B; check in full text"}
+    med_toxin_evidence: weak
     review: {status: draft}
