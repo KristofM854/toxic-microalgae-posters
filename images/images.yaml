@@ -1,0 +1,40 @@
+# Image register. Every image file in images/ has exactly one entry here.
+# scripts/check_images.py validates this file; the poster footer and the web
+# page print credits from it.
+#
+# Fields
+#   id                   referenced from data/regions/<region>.yaml (genera[].image)
+#   file                 path under images/ of the version used in print (processed/...)
+#   original             path under images/ of the file as received (originals/...)
+#   taxon                what the image shows, as precisely as known
+#   creator              person or organisation who made the image
+#   source_url           page where the image and its licence were found
+#                        (not required for own work)
+#   licence              as stated at the source, e.g. "CC BY 4.0", "CC0", "Public domain",
+#                        "own work". Checked by scripts/licences.py.
+#   licence_url          link to the licence text (CC images)
+#   attribution          exact credit line printed on the poster and web page.
+#                        CC BY / BY-SA: creator, title or source, licence; mention changes.
+#   retrieved            date the file was downloaded (YYYY-MM-DD)
+#   changes              what was done to make the processed file ("none" if nothing)
+#   share_alike_approved true only after the author has decided to accept CC BY-SA
+#                        for this image (share-alike may extend to the poster)
+#   notes                anything else (e.g. why this image, doubts about the ID)
+#
+# Example (commented out, not a real image):
+#
+#  - id: alexandrium_minutum_01
+#    file: processed/alexandrium_minutum_01.jpg
+#    original: originals/alexandrium_minutum_01.tif
+#    taxon: Alexandrium minutum
+#    creator: "Jane Doe"
+#    source_url: https://commons.wikimedia.org/wiki/File:Example.jpg
+#    licence: "CC BY-NC 4.0"
+#    licence_url: https://creativecommons.org/licenses/by/4.0/
+#    attribution: "Alexandrium minutum: Jane Doe, CC BY 4.0, cropped"
+#    retrieved: 2026-12-09
+#    changes: "cropped to 16:10, levels adjusted"
+#    share_alike_approved: false
+#    notes: ""
+
+images: []

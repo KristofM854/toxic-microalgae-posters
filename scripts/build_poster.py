@@ -33,6 +33,8 @@ from common import (  # noqa: E402
     BUILD, IMAGES, POSTER, ROOT, load_i18n, load_images, load_poster_config,
     load_region, load_toxin_groups, sources_url, species_html,
 )
+from check_images import check as check_images  # noqa: E402
+from check_images import credits as image_credits  # noqa: E402
 from make_qr import qr_svg  # noqa: E402
 
 A3_MM = (297.0, 420.0)
@@ -70,7 +72,6 @@ def build_context(region: str, lang: str, bleed_mm: float, scale: float,
              for r in groups_file["routes"]}
 
     genera = []
-    credits: list[str] = []
     for g in data["genera"]:
         g = dict(g)
         g["species_html"] = species_html(g, t)
@@ -83,8 +84,6 @@ def build_context(region: str, lang: str, bleed_mm: float, scale: float,
             if preview:
                 src = _downscale(src, tmp)
             g["image_src"] = src.as_uri()
-            if entry.get("attribution"):
-                credits.append(entry["attribution"])
         genera.append(g)
 
     if len(genera) != 9:
@@ -119,7 +118,7 @@ def build_context(region: str, lang: str, bleed_mm: float, scale: float,
         route_ids=groups_file["routes"],
         used_groups=used_groups,
         icons=icons,
-        credits=credits,
+        credits=image_credits(region),
         author=config["author"],
         version_line=t["footer"]["version"].format(
             version=ed["version"], year=ed["year"], records_up_to=ed["records_up_to"]),
@@ -299,6 +298,15 @@ def main() -> None:
     stem = f"{args.region}_{args.lang}"
     config = load_poster_config()
     title_for_meta = load_i18n(args.lang)["regions"][args.region]["title"]
+
+    # Images: licence and attribution must be in order before anything is rendered.
+    report = check_images([args.region])
+    for w in report.warnings:
+        print(f"image warning: {w}")
+    if report.errors:
+        for e in report.errors:
+            print(f"IMAGE ERROR: {e}")
+        raise SystemExit("Image check failed; see scripts/check_images.py. Nothing was built.")
 
     # Print PDF
     ctx, draft = build_context(args.region, args.lang, bleed, scale, preview=False, tmp=tmp)

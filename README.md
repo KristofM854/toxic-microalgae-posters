@@ -92,7 +92,6 @@ data/
 images/
   originals/                 source files as received (Git LFS)
   processed/                 cropped / colour-matched versions used in print (Git LFS)
-  placeholders/              neutral "image to come" graphics
   images.yaml                creator, source URL, licence, attribution, changes
 icons/                       exposure-route icons (SVG)
 fonts/                       Space Grotesk, Inter (SIL OFL 1.1)
@@ -118,15 +117,43 @@ build/                       output (git-ignored)
   Crossref (title, first author, year; flags retractions and corrections).
 * Names follow WoRMS; `check_taxonomy.py` confirms accepted names and AphiaIDs.
 
-## Image rules
+## Images
 
-* Allowed: own illustrations/micrographs; CC0 / public domain; CC BY; CC BY-SA
-  (share-alike consequences: flagged for a decision before use).
-* Not allowed: CC BY-NC, CC BY-ND, all rights reserved, unknown licences.
-* `check_images.py` fails the build if an image on the poster lacks an allowed
-  licence or attribution text. Credits in the footer come from `images.yaml`.
-* Print quality: ≥ 300 dpi at printed size; at A2 a cell image is about
-  110 × 75 mm, so aim for ≥ 1300 × 900 px.
+Allowed, in order of preference:
+
+1. own illustrations or micrographs (`licence: own work`);
+2. CC0 or public domain (e.g. US government agencies);
+3. CC BY; CC BY-SA only after an explicit decision (`share_alike_approved: true`),
+   because share-alike may extend to the poster.
+
+Not allowed: CC BY-NC, CC BY-ND, all rights reserved, GFDL-only, unknown or
+missing licences, and any image from the author's IAEA work.
+
+### Adding an image
+
+1. Put the file as received in `images/originals/`, the cropped/colour-matched
+   version in `images/processed/` (both go to Git LFS automatically).
+2. Add an entry to `images/images.yaml` (the field list is at the top of that
+   file): creator, source URL, licence as stated at the source, exact
+   attribution line, retrieval date, changes made.
+3. Set `image: <id>` on the genus in `data/regions/<region>.yaml`.
+4. Run `uv run python scripts/check_images.py`.
+
+Genera without an image get a neutral "image to come" placeholder (drawn in CSS).
+
+### What `check_images.py` enforces
+
+* **Errors** (the build refuses to run): image id missing from `images.yaml`;
+  licence not allowed; CC BY-SA without `share_alike_approved`; missing
+  attribution, creator, source URL, retrieval date or changes note; IAEA source;
+  file missing or still a Git LFS pointer.
+* **Warnings:** resolution below 300 dpi at A2 (an error with `--strict`);
+  unused entries; files without an entry.
+
+Print quality: the image slot is 85.7 × 53.1 mm at A3, 121 × 75 mm at A2, so an
+image needs at least **1431 × 887 px** (300 dpi at A2, after cropping to the
+slot's 1.61:1 shape). The poster footer prints the `attribution` lines
+automatically.
 
 ## Licences
 
