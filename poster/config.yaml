@@ -1,0 +1,17 @@
+# Poster-wide settings shared by all regions and languages.
+
+author:
+  name: "Kristof Möller"          # TODO: confirm exact spelling for print
+  website: "kristofmoeller.com"   # TODO: confirm
+
+# URL of the sources and credits page that the QR code points to.
+# TODO: set the real URL once the sources sheet exists on the website.
+# While this is a placeholder, every build prints a warning and the PDF
+# carries a visible "DRAFT" mark.
+sources_url: "https://example.invalid/toxic-microalgae/{region}/{lang}"
+sources_url_is_placeholder: true
+
+edition:
+  version: "1.0"
+  year: 2027
+  records_up_to: 2026

@@ -1,0 +1,49 @@
+# Toxin groups: visual encoding for the poster tags and legend.
+#
+# All human-readable text (tag label, syndrome description) lives in
+# poster/i18n/<lang>.yaml under `toxin_groups.<id>`, so it can be translated.
+#
+# Colours are chosen to stay distinguishable for common colour-vision
+# deficiencies. Because the poster must also read in greyscale, every group has
+# its name printed in the tag and a distinct pattern on the tag's left edge;
+# colour alone never carries meaning. tests/test_toxin_groups.py checks that
+# patterns are unique and that tag text has enough contrast.
+#
+# Patterns: solid | stripes | dots | crosshatch | checker | waves | none
+
+groups:
+  psp:
+    colour: "#C0392B"     # red
+    text_colour: "#FFFFFF"
+    pattern: solid
+  dsp:
+    colour: "#E69F00"     # orange
+    text_colour: "#1A1A1A"
+    pattern: stripes
+  asp:
+    colour: "#0072B2"     # blue
+    text_colour: "#FFFFFF"
+    pattern: dots
+  palytoxins:
+    colour: "#CC79A7"     # pink/purple
+    text_colour: "#1A1A1A"
+    pattern: crosshatch
+  cyclic_imines:
+    colour: "#009E73"     # bluish green
+    text_colour: "#1A1A1A"
+    pattern: checker
+  yessotoxins:
+    colour: "#56B4E9"     # sky blue
+    text_colour: "#1A1A1A"
+    pattern: waves
+  ciguatoxins:
+    colour: "#4B3B8F"     # indigo
+    text_colour: "#FFFFFF"
+    pattern: none
+
+# Exposure routes shown as icons in each cell. Labels are in the i18n files.
+routes:
+  - shellfish
+  - fish
+  - sea_spray
+  - skin_contact

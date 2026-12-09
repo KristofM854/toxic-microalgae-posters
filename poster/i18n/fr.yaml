@@ -1,0 +1,67 @@
+# Texte de l'affiche en français. Les noms scientifiques ne sont pas traduits.
+#
+# REVIEW STATUS: draft translation of en.yaml. Needs review by a native speaker.
+_meta:
+  language: Français
+  status: draft
+
+regions:
+  mediterranean:
+    title: "Microalgues toxiques de Méditerranée"
+    subtitle: "Des algues microscopiques qui peuvent contaminer les produits de la mer ou irriter la peau et les voies respiratoires"
+
+kicker: "Microalgues potentiellement toxiques"
+
+toxin_groups:
+  psp:
+    tag: "PSP · saxitoxines"
+    syndrome_name: "Intoxication paralysante par les coquillages (PSP)"
+    syndrome: "Fourmillements et engourdissement des lèvres et des membres ; dans les cas graves, paralysie des muscles respiratoires."
+  dsp:
+    tag: "DSP · groupe de l'acide okadaïque"
+    syndrome_name: "Intoxication diarrhéique par les coquillages (DSP)"
+    syndrome: "Diarrhée, nausées, vomissements et douleurs abdominales."
+  asp:
+    tag: "ASP · acide domoïque"
+    syndrome_name: "Intoxication amnésiante par les coquillages (ASP)"
+    syndrome: "Troubles digestifs ; dans les cas graves, confusion et perte de mémoire."
+  palytoxins:
+    tag: "Ovatoxines · groupe des palytoxines"
+    syndrome_name: "Efflorescences d'Ostreopsis"
+    syndrome: "Les embruns et le contact peuvent irriter les voies respiratoires, la peau et les yeux."
+  cyclic_imines:
+    tag: "Pinnatoxines · imines cycliques"
+    syndrome_name: "Imines cycliques"
+    syndrome: "Toxines à action rapide présentes dans les coquillages ; aucune intoxication humaine confirmée."
+  yessotoxins:
+    tag: "Yessotoxines"
+    syndrome_name: "Yessotoxines"
+    syndrome: "S'accumulent dans les coquillages et sont surveillées ; aucune intoxication humaine confirmée."
+  ciguatoxins:
+    tag: "CFP · ciguatoxines"
+    syndrome_name: "Ciguatera"
+    syndrome: "Troubles digestifs et neurologiques, dont l'inversion de la sensation chaud–froid."
+
+routes:
+  shellfish: "Coquillages"
+  fish: "Poisson"
+  sea_spray: "Embruns"
+  skin_contact: "Contact cutané"
+
+cell:
+  benthic: "benthique"
+  image_pending: "Image à venir"
+
+footer:
+  legend_title: "Voies d'exposition"
+  syndromes_title: "Effets des toxines"
+  good_to_know_title: "Bon à savoir"
+  good_to_know:
+    - "Toutes les espèces ou souches d'un genre ne sont pas toxiques."
+    - "La cuisson ou la congélation ne détruisent pas les toxines."
+    - "Respectez les interdictions locales de ramassage des coquillages et les avis de baignade."
+  sources: "Sources : IOC-UNESCO Taxonomic Reference List of Harmful Micro Algae, HAEDAT"
+  image_credits: "Images"
+  qr_label: "Références et détails"
+  version: "v{version}, {year}, données jusqu'en {records_up_to}"
+  draft_mark: "BROUILLON, ne pas imprimer"

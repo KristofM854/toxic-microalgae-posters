@@ -1,0 +1,67 @@
+# Deutscher Postertext. Wissenschaftliche Namen werden nicht übersetzt.
+#
+# REVIEW STATUS: draft translation of en.yaml. Needs review.
+_meta:
+  language: Deutsch
+  status: draft
+
+regions:
+  mediterranean:
+    title: "Giftige Mikroalgen des Mittelmeers"
+    subtitle: "Mikroskopisch kleine Algen, die Meeresfrüchte belasten oder Haut und Atemwege reizen können"
+
+kicker: "Potenziell giftige Mikroalgen"
+
+toxin_groups:
+  psp:
+    tag: "PSP · Saxitoxine"
+    syndrome_name: "Paralytische Muschelvergiftung (PSP)"
+    syndrome: "Kribbeln und Taubheit an Lippen und Gliedmaßen; in schweren Fällen Lähmung der Atemmuskulatur."
+  dsp:
+    tag: "DSP · Okadasäure-Gruppe"
+    syndrome_name: "Diarrhöische Muschelvergiftung (DSP)"
+    syndrome: "Durchfall, Übelkeit, Erbrechen und Bauchschmerzen."
+  asp:
+    tag: "ASP · Domoinsäure"
+    syndrome_name: "Amnestische Muschelvergiftung (ASP)"
+    syndrome: "Magen-Darm-Beschwerden; in schweren Fällen Verwirrtheit und Gedächtnisverlust."
+  palytoxins:
+    tag: "Ovatoxine · Palytoxin-Gruppe"
+    syndrome_name: "Ostreopsis-Blüten"
+    syndrome: "Gischt-Aerosole und Kontakt können Atemwege, Haut und Augen reizen."
+  cyclic_imines:
+    tag: "Pinnatoxine · zyklische Imine"
+    syndrome_name: "Zyklische Imine"
+    syndrome: "Schnell wirkende Toxine in Muscheln; keine bestätigten Vergiftungen beim Menschen."
+  yessotoxins:
+    tag: "Yessotoxine"
+    syndrome_name: "Yessotoxine"
+    syndrome: "Reichern sich in Muscheln an und werden überwacht; keine bestätigten Vergiftungen beim Menschen."
+  ciguatoxins:
+    tag: "CFP · Ciguatoxine"
+    syndrome_name: "Ciguatera"
+    syndrome: "Magen-Darm- und neurologische Beschwerden, darunter vertauschtes Warm-Kalt-Empfinden."
+
+routes:
+  shellfish: "Muscheln"
+  fish: "Fisch"
+  sea_spray: "Gischt"
+  skin_contact: "Hautkontakt"
+
+cell:
+  benthic: "benthisch"
+  image_pending: "Bild folgt"
+
+footer:
+  legend_title: "Wie Menschen in Kontakt kommen"
+  syndromes_title: "Was die Toxine bewirken"
+  good_to_know_title: "Gut zu wissen"
+  good_to_know:
+    - "Nicht jede Art oder jeder Stamm einer Gattung ist giftig."
+    - "Die Toxine werden durch Kochen oder Einfrieren nicht zerstört."
+    - "Örtliche Sperrungen für Muschelernte und Badewarnungen beachten."
+  sources: "Quellen: IOC-UNESCO Taxonomic Reference List of Harmful Micro Algae, HAEDAT"
+  image_credits: "Bilder"
+  qr_label: "Literatur und Details"
+  version: "v{version}, {year}, Daten bis {records_up_to}"
+  draft_mark: "ENTWURF, nicht für den Druck"

@@ -1,0 +1,68 @@
+# English poster text. Every string printed on the poster comes from here.
+# Scientific names are never translated and are not in these files.
+#
+# REVIEW STATUS: draft. Syndrome descriptions and notes need scientific review.
+_meta:
+  language: English
+  status: draft
+
+regions:
+  mediterranean:
+    title: "Toxic Microalgae of the Mediterranean"
+    subtitle: "Microscopic algae that can make seafood unsafe or irritate skin and airways"  # TODO: review
+
+kicker: "Potentially toxic microalgae"
+
+toxin_groups:
+  psp:
+    tag: "PSP · saxitoxins"
+    syndrome_name: "Paralytic Shellfish Poisoning"
+    syndrome: "Tingling and numbness of lips and limbs; in severe cases, paralysis of the breathing muscles."
+  dsp:
+    tag: "DSP · okadaic acid group"
+    syndrome_name: "Diarrhetic Shellfish Poisoning"
+    syndrome: "Diarrhoea, nausea, vomiting and abdominal pain."
+  asp:
+    tag: "ASP · domoic acid"
+    syndrome_name: "Amnesic Shellfish Poisoning"
+    syndrome: "Gastrointestinal symptoms; in severe cases confusion and memory loss."
+  palytoxins:
+    tag: "Ovatoxins · palytoxin group"
+    syndrome_name: "Ostreopsis blooms"
+    syndrome: "Sea-spray aerosols and contact can irritate airways, skin and eyes."
+  cyclic_imines:
+    tag: "Pinnatoxins · cyclic imines"
+    syndrome_name: "Cyclic imines"
+    syndrome: "Fast-acting toxins found in shellfish; no confirmed human poisonings."
+  yessotoxins:
+    tag: "Yessotoxins"
+    syndrome_name: "Yessotoxins"
+    syndrome: "Accumulate in shellfish and are monitored; no confirmed human poisonings."
+  ciguatoxins:
+    tag: "CFP · ciguatoxins"
+    syndrome_name: "Ciguatera Fish Poisoning"
+    syndrome: "Gastrointestinal and neurological symptoms, including reversed hot–cold sensation."
+
+routes:
+  shellfish: "Shellfish"
+  fish: "Fish"
+  sea_spray: "Sea spray"
+  skin_contact: "Skin contact"
+
+cell:
+  benthic: "benthic"
+  image_pending: "Image to come"
+
+footer:
+  legend_title: "How people are exposed"
+  syndromes_title: "What the toxins do"
+  good_to_know_title: "Good to know"
+  good_to_know:
+    - "Not every species or strain of a genus is toxic."
+    - "The toxins are not destroyed by cooking or freezing."  # TODO: review
+    - "Follow local shellfish harvesting closures and beach advisories."  # TODO: review
+  sources: "Sources: IOC-UNESCO Taxonomic Reference List of Harmful Micro Algae, HAEDAT"
+  image_credits: "Images"
+  qr_label: "References and details"
+  version: "v{version}, {year}, based on records up to {records_up_to}"
+  draft_mark: "DRAFT, not for print"
