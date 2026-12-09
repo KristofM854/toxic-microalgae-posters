@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="{{ 'noindex' if draft else 'index' }}">
+<title>{{ page_title }}</title>
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+{% if draft %}
+<p class="draft" role="note">{{ w.draft_banner }}</p>
+{% endif %}
+<header>
+  <p class="kicker">{{ t.kicker }}</p>
+  <h1>{{ title }}</h1>
+  <p class="lead">{{ w.intro }}</p>
+  <nav class="langs" aria-label="Language">
+  {% for l in langs %}
+    {% if l == lang %}<strong>{{ l | upper }}</strong>{% else %}<a href="../{{ l }}/" hreflang="{{ l }}">{{ l | upper }}</a>{% endif %}
+  {% endfor %}
+  </nav>
+</header>
+
+<nav class="toc" aria-label="{{ w.contents }}">
+  <h2>{{ w.contents }}</h2>
+  <ol>
+    <li><a href="#genera">{{ w.genera_title }}</a>
+      <ul class="inline">
+      {% for g in genera %}<li><a href="#{{ g.id }}"><i>{{ g.genus }}</i></a></li>{% endfor %}
+      </ul>
+    </li>
+    <li><a href="#syndromes">{{ w.syndromes_title }}</a></li>
+    <li><a href="#references">{{ w.references_title }}</a></li>
+    <li><a href="#images">{{ w.images_title }}</a></li>
+    <li><a href="#about">{{ w.about_title }}</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="genera">
+  <h2>{{ w.genera_title }}</h2>
+  {% if lang != "en" %}<p class="hint">{{ w.data_language }}</p>{% endif %}
+
+  {% for g in genera %}
+  {% set grp = groups[g.toxin_group] %}
+  <article class="genus" id="{{ g.id }}">
+    <h3><i>{{ g.genus }}</i>
+      <span class="tag" style="--c: {{ grp.colour }}; --tc: {{ grp.text_colour }}">{{ t.toxin_groups[g.toxin_group].tag }}</span>
+    </h3>
+    <dl>
+      {% if g.species_html %}<dt>{{ w.species }}</dt><dd>{{ g.species_html }}{% if g.more_species %} {{ t.cell.and_others }}{% endif %}</dd>{% endif %}
+      {% if g.related_html %}<dt>{{ w.related }}</dt><dd>{{ g.related_html }}</dd>{% endif %}
+      {% if g.habitat %}<dt>{{ w.habitat }}</dt><dd>{{ t.cell.benthic if g.habitat == 'benthic' else g.habitat }}</dd>{% endif %}
+      <dt>{{ w.toxin_group }}</dt><dd>{{ t.toxin_groups[g.toxin_group].syndrome_name }}</dd>
+      <dt>{{ w.routes }}</dt><dd>{{ g.route_names | join(', ') }}</dd>
+      {% if g.regional_status == 'emerging' %}<dt></dt><dd>{{ t.cell.emerging }}</dd>{% endif %}
+      <dt>{{ w.status_label }}</dt><dd><span class="status status-{{ g.med_toxin_evidence }}">{{ w.status[g.med_toxin_evidence] }}</span></dd>
+      {% if g.worms_url %}<dt>{{ w.worms }}</dt><dd><a href="{{ g.worms_url }}">AphiaID {{ g.aphia_id }}</a></dd>{% endif %}
+    </dl>
+
+    {% if g.notes %}
+    <h4>{{ w.notes }}</h4>
+    <ul>
+      {% for n in g.notes %}
+      <li>{{ n.species_html }}: {{ n.note }}{% for c in n.cites %} <a class="cite" href="#ref-{{ c.key }}">{{ c.label }}</a>{% endfor %}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+
+    <h4>{{ w.presence }}</h4>
+    {% if g.presence %}
+    <ul class="evidence">
+      {% for ev in g.presence %}
+      <li><a class="cite" href="#ref-{{ ev.cite.key }}">{{ ev.cite.label }}</a>{% if ev.locality %}: {{ ev.locality }}{% endif %}{% if ev.taxa_html %} ({{ ev.taxa_html }}){% endif %}{% if ev.note %}. {{ ev.note }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="none">{{ w.none }}</p>{% endif %}
+
+    <h4>{{ w.toxins }}</h4>
+    {% if g.toxins %}
+    <ul class="evidence">
+      {% for ev in g.toxins %}
+      <li><a class="cite" href="#ref-{{ ev.cite.key }}">{{ ev.cite.label }}</a>: {{ ev.locality }}{% if ev.taxa_html %} ({{ ev.taxa_html }}){% endif %}{% if ev.note %}. {{ ev.note }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="none">{{ w.none }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+<section id="syndromes">
+  <h2>{{ w.syndromes_title }}</h2>
+  <dl class="syndromes">
+  {% for gid in used_groups %}
+    <dt><span class="tag" style="--c: {{ groups[gid].colour }}; --tc: {{ groups[gid].text_colour }}">{{ t.toxin_groups[gid].tag }}</span> {{ t.toxin_groups[gid].syndrome_name }}</dt>
+    <dd>{{ t.toxin_groups[gid].syndrome }}</dd>
+  {% endfor %}
+  </dl>
+  <h3>{{ t.footer.good_to_know_title }}</h3>
+  <ul>{% for s in t.footer.good_to_know %}<li>{{ s }}</li>{% endfor %}</ul>
+</section>
+
+<section id="references">
+  <h2>{{ w.references_title }}</h2>
+  <ol class="refs">
+  {% for r in references %}
+    <li id="ref-{{ r.key }}">{{ r.html }}</li>
+  {% endfor %}
+  </ol>
+  <h3>{{ w.other_sources_title }}</h3>
+  <ul>{% for s in w.other_sources %}<li>{{ s }}</li>{% endfor %}</ul>
+</section>
+
+<section id="images">
+  <h2>{{ w.images_title }}</h2>
+  {% if image_credits %}
+  <ul class="credits">
+  {% for e in image_credits %}
+    <li>{{ e.attribution }}
+      <span class="meta">
+        {% if e.source_url %}{{ w.image_source }}: <a href="{{ e.source_url }}">{{ e.source_url }}</a>. {% endif %}
+        {{ w.image_licence }}: {% if e.licence_url %}<a href="{{ e.licence_url }}">{{ e.licence }}</a>{% else %}{{ e.licence }}{% endif %}.
+        {% if e.changes and e.changes != 'none' %}{{ w.image_changes }}: {{ e.changes }}.{% endif %}
+      </span>
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}<p class="none">{{ w.images_none }}</p>{% endif %}
+</section>
+</main>
+
+<footer id="about">
+  <h2>{{ w.about_title }}</h2>
+  <p>{{ about }}</p>
+  <p class="meta">{{ version_line }}</p>
+</footer>
+</body>
+</html>

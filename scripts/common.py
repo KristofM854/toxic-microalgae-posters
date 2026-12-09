@@ -55,6 +55,20 @@ def sources_url(config: dict, region: str, lang: str) -> str:
     return config["sources_url"].format(region=region, lang=lang)
 
 
+def draft_reasons(config: dict, data: dict, t: dict, lang: str) -> list[str]:
+    """Why a poster or web page must carry the draft mark (empty list: final)."""
+    reasons = []
+    if config.get("sources_url_is_placeholder"):
+        reasons.append("sources_url in poster/config.yaml is a placeholder")
+    unapproved = [g["id"] for g in data["genera"]
+                  if (g.get("review") or {}).get("status") != "approved"]
+    if unapproved:
+        reasons.append(f"genera not approved: {', '.join(unapproved)}")
+    if (t.get("_meta") or {}).get("status") != "approved":
+        reasons.append(f"poster/i18n/{lang}.yaml is not approved")
+    return reasons
+
+
 _QUALIFIERS = {"cf.", "aff.", "sp.", "spp."}
 
 

@@ -31,7 +31,7 @@ from playwright.sync_api import sync_playwright
 sys.path.insert(0, str(Path(__file__).parent))
 from common import (  # noqa: E402
     BUILD, IMAGES, POSTER, ROOT, load_i18n, load_images, load_poster_config,
-    load_region, load_toxin_groups, sources_url, species_html,
+    load_region, load_toxin_groups, sources_url, species_html, draft_reasons,
 )
 from check_images import check as check_images  # noqa: E402
 from check_images import credits as image_credits  # noqa: E402
@@ -92,14 +92,7 @@ def build_context(region: str, lang: str, bleed_mm: float, scale: float,
 
     used_groups = list(dict.fromkeys(g["toxin_group"] for g in genera))
 
-    draft_reasons = []
-    if config.get("sources_url_is_placeholder"):
-        draft_reasons.append("sources_url in poster/config.yaml is a placeholder")
-    unapproved = [g["id"] for g in genera if (g.get("review") or {}).get("status") != "approved"]
-    if unapproved:
-        draft_reasons.append(f"genera not approved: {', '.join(unapproved)}")
-    if (t.get("_meta") or {}).get("status") != "approved":
-        draft_reasons.append(f"poster/i18n/{lang}.yaml is not approved")
+    reasons = draft_reasons(config, data, t, lang)
 
     css_template = jinja2.Template((POSTER / "templates" / "poster.css").read_text(encoding="utf-8"))
     css = css_template.render(
@@ -124,9 +117,9 @@ def build_context(region: str, lang: str, bleed_mm: float, scale: float,
         version_line=t["footer"]["version"].format(
             version=ed["version"], year=ed["year"], records_up_to=ed["records_up_to"]),
         qr_svg=qr_svg(sources_url(config, region, lang)),
-        draft_reasons=draft_reasons,
+        draft_reasons=reasons,
     )
-    return ctx, draft_reasons
+    return ctx, reasons
 
 
 def font_faces(tmp: Path) -> str:

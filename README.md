@@ -99,11 +99,36 @@ poster/
   config.yaml                poster-wide settings (author, website, sources URL, version)
   templates/                 HTML/CSS poster template
   i18n/                      en.yaml, de.yaml, fr.yaml: all poster text
-web/                         generator for the sources and credits page
+web/templates/               HTML/CSS template of the sources and credits page
 scripts/                     build and check scripts
 tests/                       pytest suite
 build/                       output (git-ignored)
 ```
+
+## Sources and credits web page
+
+The QR code on the poster points to a page with the evidence for every genus,
+the full references and the image credits. It is generated from the same data
+as the poster:
+
+```bash
+uv run python scripts/build_web.py --region mediterranean          # en, de, fr
+```
+
+This writes `build/web/<region>/<lang>/index.html`. Each page is one
+self-contained HTML file: inline CSS, system fonts, no scripts, no external
+requests, no tracking. Upload the `build/web/` folder to any static host so
+that the path matches `sources_url` in `poster/config.yaml`
+(`.../{region}/{lang}/`).
+
+* Evidence notes from `data/regions/<region>.yaml` are shown in English on all
+  language versions; the page says so.
+* References are listed only if a genus or species note cites them, formatted
+  from `data/references.bib` with a DOI link.
+* Draft pages (same rules as the poster) show a banner and carry
+  `noindex`, so search engines do not pick them up.
+* `make_qr.py --region R --lang L` writes the QR code on its own as SVG; the
+  poster build embeds it directly.
 
 ## Scientific rules for the data
 
@@ -201,6 +226,8 @@ automatically.
 
 - [ ] **Sources page URL.** The sources and credits page will live on the
       author's website. Until the URL is known, `poster/config.yaml` holds a
-      placeholder and builds are marked as drafts.
+      placeholder and builds are marked as drafts. Once known: set the URL,
+      set `sources_url_is_placeholder: false`, upload `build/web/`, and scan
+      the printed QR code once to check it opens the right page.
 - [ ] Own illustrations / micrographs to replace placeholders.
 - [ ] Confirm print-on-demand provider specs (bleed, RGB vs CMYK, crop marks).
