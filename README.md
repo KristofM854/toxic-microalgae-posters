@@ -33,7 +33,22 @@ Output goes to `build/` (git-ignored):
 | `build/<region>_<lang>_<size>_preview.png` | Low-resolution preview |
 | `build/<region>_<lang>_preview.pdf` | Low-resolution PDF (free version for teachers) |
 
-Options: `--size A3|A2`, `--lang en|de|fr`, `--bleed` (adds 3 mm on every side).
+Options: `--size A3|A2`, `--lang en|de|fr`, `--bleed` (adds 3 mm on every side),
+`--no-preview`. To use a Chromium binary other than the one Playwright installed,
+set `CHROMIUM_EXECUTABLE=/path/to/chrome`.
+
+### What the build checks
+
+The build stops with an error if:
+
+* any text box overflows (genus cells, footer columns), or the title wraps;
+* the PDF has more than one page;
+* any font in the PDF is not embedded, or is not Inter / Space Grotesk (a
+  fallback font means a font failed to load).
+
+A build is marked **DRAFT** on the poster (and the reasons printed) while the
+sources URL is a placeholder, any genus is not `review.status: approved`, or the
+language file is not `_meta.status: approved`.
 
 ## Why Playwright (headless Chromium) and not WeasyPrint
 
@@ -42,7 +57,12 @@ Options: `--size A3|A2`, `--lang en|de|fr`, `--bleed` (adds 3 mm on every side).
   and partial.
 * What you see when you open the template in a browser is what ends up in the
   PDF, which makes design iterations fast. The same engine renders the PNG preview.
-* Chromium embeds and subsets fonts in the PDF.
+* Chromium embeds and subsets fonts in the PDF. One catch: it writes *variable*
+  fonts as Type 3 fonts without an embedded font program, which print preflight
+  rejects. The build therefore cuts static instances (fixed weights) from the
+  variable fonts with `fontTools` and uses only those. Only the weights listed in
+  `FONT_INSTANCES` in `build_poster.py` exist; add one there before using a new
+  weight in the CSS.
 
 Known gaps and how the build handles them:
 

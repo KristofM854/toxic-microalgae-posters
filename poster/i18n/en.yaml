@@ -51,6 +51,9 @@ routes:
 
 cell:
   benthic: "benthic"
+  and_others: "and others"
+  also: "also"
+  emerging: "emerging in the region"
   image_pending: "Image to come"
 
 footer:

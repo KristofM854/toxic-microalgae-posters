@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.regions[region].title }}</title>
+<style>
+{{ css | safe }}
+</style>
+</head>
+<body>
+<div class="bleed-band"></div>
+<div class="trim">
+
+  <header>
+    {% if draft_reasons %}<div class="draft-mark">{{ t.footer.draft_mark }}</div>{% endif %}
+    <div class="kicker">{{ t.kicker }}</div>
+    <h1>{{ t.regions[region].title }}</h1>
+    <div class="subtitle">{{ t.regions[region].subtitle }}</div>
+  </header>
+
+  <main class="grid">
+    {% for g in genera %}
+    <article class="cell" id="cell-{{ g.id }}">
+      <div class="image">
+        {% if g.image_src %}
+        <img src="{{ g.image_src }}" alt="{{ g.genus }}">
+        {% else %}
+        <div class="placeholder">
+          <span class="ph-genus">{{ g.genus }}</span>
+          <span class="ph-note">{{ t.cell.image_pending }}</span>
+        </div>
+        {% endif %}
+      </div>
+      <div class="text fit">
+        <div class="genus">{{ g.genus }}</div>
+        <div class="species">{{ g.species_html | safe }}</div>
+        <div class="meta">
+          {% set grp = groups[g.toxin_group] %}
+          <span class="tag" style="background: {{ grp.colour }}; color: {{ grp.text_colour }}; --tc: {{ grp.text_colour }};">
+            <span class="pattern {{ grp.pattern }}"></span>
+            <span class="label">{{ t.toxin_groups[g.toxin_group].tag }}</span>
+          </span>
+          <span class="routes">
+            {% for r in g.routes %}<span class="route-icon" title="{{ t.routes[r] }}">{{ icons[r] | safe }}</span>{% endfor %}
+          </span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+
+  <footer>
+    <div class="footer-cols">
+      <section>
+        <h2>{{ t.footer.legend_title }}</h2>
+        <ul class="legend">
+          {% for r in route_ids %}
+          <li><span class="route-icon">{{ icons[r] | safe }}</span>{{ t.routes[r] }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section>
+        <h2>{{ t.footer.syndromes_title }}</h2>
+        <ul class="syndromes fit" style="grid-template-rows: repeat({{ ((used_groups | length) / 2) | round(0, 'ceil') | int }}, auto);">
+          {% for gid in used_groups %}
+          {% set grp = groups[gid] %}
+          <li>
+            <span class="swatch" style="background: {{ grp.colour }}; --tc: {{ grp.text_colour }};"><span class="pattern {{ grp.pattern }}"></span></span>
+            <span><b>{{ t.toxin_groups[gid].syndrome_name }}.</b> {{ t.toxin_groups[gid].syndrome }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="good-to-know">
+        <h2>{{ t.footer.good_to_know_title }}</h2>
+        <ul>
+          {% for line in t.footer.good_to_know %}<li>{{ line }}</li>{% endfor %}
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer-bottom">
+      <div>
+        <div class="sources">{{ t.footer.sources }}</div>
+        {% if credits %}
+        <div class="credits fit">{{ t.footer.image_credits }}: {{ credits | join("; ") }}</div>
+        {% endif %}
+      </div>
+      <div class="signature">
+        <div class="who">
+          <div class="name">{{ author.name }}</div>
+          <div>{{ author.website }}</div>
+          <div class="version">{{ version_line }}</div>
+        </div>
+        <div class="qr">
+          {{ qr_svg | safe }}
+          <div class="qr-label">{{ t.footer.qr_label }}</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>

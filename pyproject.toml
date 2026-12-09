@@ -6,7 +6,8 @@ requires-python = ">=3.12,<3.14"
 license = "MIT"
 dependencies = [
     "playwright==1.65.3",   # HTML/CSS -> PDF and PNG via headless Chromium
-    "pikepdf==10.18.4",     # writes TrimBox/BleedBox into the PDF for print-on-demand
+    "pikepdf==10.18.4",
+    "fonttools==4.69.1",     # static font instances, so the PDF embeds real TrueType fonts     # writes TrimBox/BleedBox into the PDF for print-on-demand
     "jinja2==3.1.6",        # poster and web templates
     "pyyaml==6.0.4",        # data, i18n, image metadata
     "segno==1.6.6",         # QR code as vector SVG

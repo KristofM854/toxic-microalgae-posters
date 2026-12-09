@@ -1,0 +1,160 @@
+# Mediterranean poster: genus entries.
+#
+# STATUS: DRAFT. Genus selection is the author's first draft; no evidence has
+# been entered or reviewed yet. Do not print from this file until every entry
+# has `review.status: approved`.
+#
+# Field guide
+#   genus               accepted genus name (WoRMS)
+#   aphia_id            WoRMS AphiaID, filled and checked by scripts/check_taxonomy.py
+#   habitat             planktonic | benthic | null (benthic is printed on the poster)
+#   key_species         full binomials as shown on the poster (abbreviated automatically)
+#   more_species        true -> prints "and others" after the key species
+#   related_genera      other genera producing the same toxins, printed as "also ..."
+#   regional_status     optional: emerging (printed as "emerging in the region")
+#   toxin_group         id from data/toxin_groups.yaml
+#   routes              ids from data/toxin_groups.yaml `routes`
+#   image               id in images/images.yaml, or null for a placeholder
+#   species_notes       species-level caveats for the web page (e.g. non-toxic species)
+#   presence_evidence   evidence the genus/species occurs in the region
+#   toxin_evidence      evidence that strains/populations FROM THE REGION produce the toxin
+#                       (evidence from elsewhere does not belong here)
+#     each evidence item: {ref: <bibtex key>, kind: haedat|checklist|obis|paper,
+#                          taxa: [...], locality: "...", note: "..."}
+#   med_toxin_evidence  unreviewed | confirmed | weak | missing
+#   review              {status: draft|approved, by: ..., date: ...}
+
+region: mediterranean
+
+genera:
+  - id: alexandrium
+    genus: Alexandrium
+    aphia_id: null
+    habitat: planktonic
+    key_species: [Alexandrium minutum, Alexandrium pacificum]
+    toxin_group: psp
+    routes: [shellfish]
+    image: null
+    species_notes:
+      - species: Alexandrium pseudogonyaulax
+        note: "Does not produce PSP toxins (from project brief; reference to be added)."
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: gymnodinium
+    genus: Gymnodinium
+    aphia_id: null
+    habitat: planktonic
+    key_species: [Gymnodinium catenatum]
+    toxin_group: psp
+    routes: [shellfish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: dinophysis
+    genus: Dinophysis
+    aphia_id: null
+    habitat: planktonic
+    key_species: [Dinophysis acuminata, Dinophysis sacculus, Dinophysis caudata]
+    toxin_group: dsp
+    routes: [shellfish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: prorocentrum
+    genus: Prorocentrum
+    aphia_id: null
+    habitat: benthic
+    key_species: [Prorocentrum lima]
+    toxin_group: dsp
+    routes: [shellfish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: pseudo-nitzschia
+    genus: Pseudo-nitzschia
+    aphia_id: null
+    habitat: planktonic
+    key_species: [Pseudo-nitzschia multiseries, Pseudo-nitzschia calliantha]
+    more_species: true
+    toxin_group: asp
+    routes: [shellfish, fish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: ostreopsis
+    genus: Ostreopsis
+    aphia_id: null
+    habitat: benthic
+    key_species: [Ostreopsis cf. ovata]
+    toxin_group: palytoxins
+    routes: [sea_spray, skin_contact]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: vulcanodinium
+    genus: Vulcanodinium
+    aphia_id: null
+    habitat: null   # TODO(author): label as benthic on the poster?
+    key_species: [Vulcanodinium rugosum]
+    toxin_group: cyclic_imines
+    routes: [shellfish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: protoceratium
+    genus: Protoceratium
+    aphia_id: null
+    habitat: planktonic
+    key_species: [Protoceratium reticulatum]
+    related_genera: [Lingulodinium, Gonyaulax]
+    toxin_group: yessotoxins
+    routes: [shellfish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}
+
+  - id: gambierdiscus
+    genus: Gambierdiscus
+    aphia_id: null
+    habitat: null   # TODO(author): label as benthic on the poster?
+    key_species: []
+    related_genera: [Fukuyoa]
+    regional_status: emerging
+    toxin_group: ciguatoxins
+    routes: [fish]
+    image: null
+    species_notes: []
+    presence_evidence: []
+    toxin_evidence: []
+    med_toxin_evidence: unreviewed
+    review: {status: draft}

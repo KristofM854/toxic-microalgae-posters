@@ -9,13 +9,13 @@
 # colour alone never carries meaning. tests/test_toxin_groups.py checks that
 # patterns are unique and that tag text has enough contrast.
 #
-# Patterns: solid | stripes | dots | crosshatch | checker | waves | none
+# Patterns: vlines | stripes | dots | crosshatch | checker | hlines | none
 
 groups:
   psp:
     colour: "#C0392B"     # red
     text_colour: "#FFFFFF"
-    pattern: solid
+    pattern: vlines
   dsp:
     colour: "#E69F00"     # orange
     text_colour: "#1A1A1A"
@@ -35,7 +35,7 @@ groups:
   yessotoxins:
     colour: "#56B4E9"     # sky blue
     text_colour: "#1A1A1A"
-    pattern: waves
+    pattern: hlines
   ciguatoxins:
     colour: "#4B3B8F"     # indigo
     text_colour: "#FFFFFF"

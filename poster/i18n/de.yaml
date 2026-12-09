@@ -50,6 +50,9 @@ routes:
 
 cell:
   benthic: "benthisch"
+  and_others: "und weitere"
+  also: "auch"
+  emerging: "in der Region neu auftretend"
   image_pending: "Bild folgt"
 
 footer:
