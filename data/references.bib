@@ -1,0 +1,11 @@
+% References for all posters.
+%
+% Rules (see README):
+%   * Never write an entry from memory. Add entries with
+%       uv run python scripts/add_reference.py --doi <DOI>
+%     which writes the entry from the DOI's Crossref / doi.org record.
+%     Database records without DOI (HAEDAT, OBIS queries): add_reference.py --misc.
+%   * Every entry has a DOI where one exists; otherwise url + urldate, or a
+%     `nodoi` field explaining why.
+%   * scripts/check_references.py verifies title, first author and year against
+%     the DOI record and flags retractions and corrections.

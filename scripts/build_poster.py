@@ -35,6 +35,7 @@ from common import (  # noqa: E402
 )
 from check_images import check as check_images  # noqa: E402
 from check_images import credits as image_credits  # noqa: E402
+from check_references import check as check_references  # noqa: E402
 from make_qr import qr_svg  # noqa: E402
 
 A3_MM = (297.0, 420.0)
@@ -307,6 +308,14 @@ def main() -> None:
         for e in report.errors:
             print(f"IMAGE ERROR: {e}")
         raise SystemExit("Image check failed; see scripts/check_images.py. Nothing was built.")
+
+    # References: structure only (keys exist, evidence well-formed). DOIs are
+    # verified online by scripts/check_references.py / check_all.py.
+    refs = check_references(offline=True, regions=[args.region])
+    if refs.errors:
+        for e in refs.errors:
+            print(f"REFERENCE ERROR: {e}")
+        raise SystemExit("Reference check failed; see scripts/check_references.py. Nothing was built.")
 
     # Print PDF
     ctx, draft = build_context(args.region, args.lang, bleed, scale, preview=False, tmp=tmp)

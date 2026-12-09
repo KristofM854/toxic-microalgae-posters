@@ -29,7 +29,7 @@ region: mediterranean
 genera:
   - id: alexandrium
     genus: Alexandrium
-    aphia_id: null
+    aphia_id: 109470
     habitat: planktonic
     key_species: [Alexandrium minutum, Alexandrium pacificum]
     toxin_group: psp
@@ -45,7 +45,7 @@ genera:
 
   - id: gymnodinium
     genus: Gymnodinium
-    aphia_id: null
+    aphia_id: 109475
     habitat: planktonic
     key_species: [Gymnodinium catenatum]
     toxin_group: psp
@@ -59,7 +59,7 @@ genera:
 
   - id: dinophysis
     genus: Dinophysis
-    aphia_id: null
+    aphia_id: 109462
     habitat: planktonic
     key_species: [Dinophysis acuminata, Dinophysis sacculus, Dinophysis caudata]
     toxin_group: dsp
@@ -73,7 +73,7 @@ genera:
 
   - id: prorocentrum
     genus: Prorocentrum
-    aphia_id: null
+    aphia_id: 109566
     habitat: benthic
     key_species: [Prorocentrum lima]
     toxin_group: dsp
@@ -87,7 +87,7 @@ genera:
 
   - id: pseudo-nitzschia
     genus: Pseudo-nitzschia
-    aphia_id: null
+    aphia_id: 149151
     habitat: planktonic
     key_species: [Pseudo-nitzschia multiseries, Pseudo-nitzschia calliantha]
     more_species: true
@@ -102,7 +102,7 @@ genera:
 
   - id: ostreopsis
     genus: Ostreopsis
-    aphia_id: null
+    aphia_id: 109524
     habitat: benthic
     key_species: [Ostreopsis cf. ovata]
     toxin_group: palytoxins
@@ -116,7 +116,7 @@ genera:
 
   - id: vulcanodinium
     genus: Vulcanodinium
-    aphia_id: null
+    aphia_id: 603275
     habitat: null   # TODO(author): label as benthic on the poster?
     key_species: [Vulcanodinium rugosum]
     toxin_group: cyclic_imines
@@ -130,7 +130,7 @@ genera:
 
   - id: protoceratium
     genus: Protoceratium
-    aphia_id: null
+    aphia_id: 109567
     habitat: planktonic
     key_species: [Protoceratium reticulatum]
     related_genera: [Lingulodinium, Gonyaulax]
@@ -145,7 +145,7 @@ genera:
 
   - id: gambierdiscus
     genus: Gambierdiscus
-    aphia_id: null
+    aphia_id: 231798
     habitat: null   # TODO(author): label as benthic on the poster?
     key_species: []
     related_genera: [Fukuyoa]

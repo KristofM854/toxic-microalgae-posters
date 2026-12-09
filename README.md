@@ -109,13 +109,47 @@ build/                       output (git-ignored)
 
 * Toxicity is often species- or strain-specific. Poster wording stays at
   **"potentially toxic"**, never implying a whole genus is toxic.
-* Every genus has two separate evidence lists: **presence in the region** and
-  **toxin production by strains or populations from the region**. Evidence from
-  elsewhere does not count for the second one.
-* No reference is written from memory. Every reference comes from a database
-  record or search result, and `check_references.py` verifies each DOI against
-  Crossref (title, first author, year; flags retractions and corrections).
-* Names follow WoRMS; `check_taxonomy.py` confirms accepted names and AphiaIDs.
+* Every genus has two separate evidence lists in `data/regions/<region>.yaml`:
+  `presence_evidence` (the taxon occurs in the region) and `toxin_evidence`
+  (strains or populations **from the region** produce the toxin; each item
+  needs a `locality`). Evidence from elsewhere does not count for the second.
+* `med_toxin_evidence` is `unreviewed | confirmed | weak | missing`. Weak or
+  missing evidence is reported for the author's decision.
+* Names follow WoRMS; the IOC-UNESCO Taxonomic Reference List of Harmful Micro
+  Algae (part of WoRMS) is the starting point for toxicity references.
+
+### Adding a reference
+
+Never type a reference by hand. Add it from its DOI record:
+
+```bash
+uv run python scripts/add_reference.py --doi 10.xxxx/yyyy            # writes the BibTeX entry
+uv run python scripts/add_reference.py --doi 10.xxxx/yyyy --dry-run  # just show it
+```
+
+Database records without DOI (HAEDAT events, OBIS queries) use `--misc` with
+`--key --title --author --year --url` (see the script's help). Then cite the key
+in the region file, e.g.
+
+```yaml
+toxin_evidence:
+  - {ref: someone2010toxin, kind: paper, taxa: [Alexandrium minutum],
+     locality: "Gulf of Trieste", note: "HPLC on cultured strains"}
+```
+
+### Checks
+
+| Command | What it checks | Network |
+|---|---|---|
+| `scripts/check_taxonomy.py` | every name is accepted in WoRMS; genus AphiaIDs match (`--write-ids` fills them; `--toxicology-sources` lists the IOC-UNESCO toxicology references WoRMS holds, as a research aid, in `build/`) | WoRMS |
+| `scripts/check_references.py` | every DOI resolves; title, first author and year match the Crossref (or doi.org) record; retractions/withdrawals fail, corrections and expressions of concern are flagged; evidence cites existing keys | Crossref, doi.org |
+| `scripts/check_images.py` | licences, attribution, resolution (see below) | none |
+| `scripts/check_all.py` | all three | yes |
+
+`build_poster.py` runs the image check and the offline part of the reference
+check itself; run `check_all.py` before building an edition for print.
+Responses from WoRMS and Crossref are cached in `.cache/` for 30 days
+(`--refresh` ignores the cache).
 
 ## Images
 
