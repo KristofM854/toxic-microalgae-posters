@@ -1,0 +1,17 @@
+# Raster images live in Git LFS. SVG icons stay in normal git (small, diffable).
+images/originals/** filter=lfs diff=lfs merge=lfs -text
+images/processed/** filter=lfs diff=lfs merge=lfs -text
+*.png  filter=lfs diff=lfs merge=lfs -text
+*.jpg  filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.tif  filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+# Fonts are binary but small; keep them in LFS too so the history stays light.
+fonts/**/*.ttf filter=lfs diff=lfs merge=lfs -text
+
+# Text files that must not be touched by line-ending conversion
+*.yaml text eol=lf
+*.bib  text eol=lf
+*.py   text eol=lf
+*.svg  text eol=lf

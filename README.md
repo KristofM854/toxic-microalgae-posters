@@ -1,0 +1,125 @@
+# Toxic Microalgae posters
+
+Printable wall posters showing the potentially toxic microalgae of a region.
+The first poster covers the **Mediterranean**. Planned: Caribbean/Florida, US
+Pacific coast, North Sea/Baltic.
+
+This repository holds everything needed to produce and maintain the posters:
+
+1. the poster template and a reproducible build to a print-ready PDF,
+2. the species data, with the scientific references behind every entry,
+3. the images, with licence and attribution metadata for every file,
+4. a generated "sources and credits" page, linked from the poster by QR code.
+
+> **Status:** early setup. The layout renders with placeholder images and
+> draft data. Nothing in `data/regions/` has been scientifically reviewed yet.
+
+## Quick start
+
+Requirements: [uv](https://docs.astral.sh/uv/) and Git LFS.
+
+```bash
+git lfs install
+uv sync                                  # installs pinned Python dependencies
+uv run playwright install chromium       # once: downloads the matching Chromium
+uv run python scripts/build_poster.py --region mediterranean --lang en --size A2 --bleed
+```
+
+Output goes to `build/` (git-ignored):
+
+| File | What it is |
+|---|---|
+| `build/<region>_<lang>_<size>[_bleed].pdf` | Print PDF, fonts embedded, TrimBox/BleedBox set |
+| `build/<region>_<lang>_<size>_preview.png` | Low-resolution preview |
+| `build/<region>_<lang>_preview.pdf` | Low-resolution PDF (free version for teachers) |
+
+Options: `--size A3|A2`, `--lang en|de|fr`, `--bleed` (adds 3 mm on every side).
+
+## Why Playwright (headless Chromium) and not WeasyPrint
+
+* The layout is a CSS grid (3 × 3 genus cells, three-column footer). Chromium
+  implements CSS grid and flexbox completely; WeasyPrint's grid support is recent
+  and partial.
+* What you see when you open the template in a browser is what ends up in the
+  PDF, which makes design iterations fast. The same engine renders the PNG preview.
+* Chromium embeds and subsets fonts in the PDF.
+
+Known gaps and how the build handles them:
+
+* Chromium does not write PDF **TrimBox/BleedBox**. `build_poster.py`
+  post-processes the PDF with `pikepdf` to add them, so a print-on-demand
+  provider knows where to cut.
+* The PDF is **RGB**. Most print-on-demand services accept RGB PDFs and convert
+  themselves; check with the provider before the first order.
+
+Reproducibility: Python, all packages and the Playwright version (and with it the
+Chromium build) are pinned in `pyproject.toml` / `uv.lock`. Fonts are stored in
+the repository, never fetched at build time.
+
+## Sizes
+
+The layout is designed once in A3 millimetres (297 × 420 mm). A2 (420 × 594 mm)
+is an exact √2 scale of A3, so `--size A2` scales the whole layout uniformly:
+type, images and spacing keep their proportions. Bleed stays 3 mm at both sizes.
+
+## Repository layout
+
+```
+data/
+  regions/<region>.yaml      genera, species, toxins, routes, evidence, image ids
+  references.bib             every reference, with DOI where one exists
+  toxin_groups.yaml          label, colour, greyscale pattern per toxin group
+images/
+  originals/                 source files as received (Git LFS)
+  processed/                 cropped / colour-matched versions used in print (Git LFS)
+  placeholders/              neutral "image to come" graphics
+  images.yaml                creator, source URL, licence, attribution, changes
+icons/                       exposure-route icons (SVG)
+fonts/                       Space Grotesk, Inter (SIL OFL 1.1)
+poster/
+  config.yaml                poster-wide settings (author, website, sources URL, version)
+  templates/                 HTML/CSS poster template
+  i18n/                      en.yaml, de.yaml, fr.yaml: all poster text
+web/                         generator for the sources and credits page
+scripts/                     build and check scripts
+tests/                       pytest suite
+build/                       output (git-ignored)
+```
+
+## Scientific rules for the data
+
+* Toxicity is often species- or strain-specific. Poster wording stays at
+  **"potentially toxic"**, never implying a whole genus is toxic.
+* Every genus has two separate evidence lists: **presence in the region** and
+  **toxin production by strains or populations from the region**. Evidence from
+  elsewhere does not count for the second one.
+* No reference is written from memory. Every reference comes from a database
+  record or search result, and `check_references.py` verifies each DOI against
+  Crossref (title, first author, year; flags retractions and corrections).
+* Names follow WoRMS; `check_taxonomy.py` confirms accepted names and AphiaIDs.
+
+## Image rules
+
+* Allowed: own illustrations/micrographs; CC0 / public domain; CC BY; CC BY-SA
+  (share-alike consequences: flagged for a decision before use).
+* Not allowed: CC BY-NC, CC BY-ND, all rights reserved, unknown licences.
+* `check_images.py` fails the build if an image on the poster lacks an allowed
+  licence or attribution text. Credits in the footer come from `images.yaml`.
+* Print quality: ≥ 300 dpi at printed size; at A2 a cell image is about
+  110 × 75 mm, so aim for ≥ 1300 × 900 px.
+
+## Licences
+
+* **Code** (scripts, generators, templates as code): MIT, see `LICENSE`.
+* **Poster designs, text, translations and curated data:** © Kristof Möller,
+  all rights reserved.
+* **Images:** each under its own licence, recorded in `images/images.yaml`.
+* **Fonts:** SIL Open Font License 1.1, see `fonts/*/OFL.txt`.
+
+## To do
+
+- [ ] **Sources page URL.** The sources and credits page will live on the
+      author's website. Until the URL is known, `poster/config.yaml` holds a
+      placeholder and builds are marked as drafts.
+- [ ] Own illustrations / micrographs to replace placeholders.
+- [ ] Confirm print-on-demand provider specs (bleed, RGB vs CMYK, crop marks).

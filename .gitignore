@@ -1,0 +1,22 @@
+# Build output
+/build/
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Local network caches (Crossref, WoRMS responses)
+/.cache/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Secrets: never commit
+.env
